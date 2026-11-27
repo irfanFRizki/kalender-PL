@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
+      HAS_RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN != '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -91,11 +92,24 @@ jobs:
           name: apk-${{ steps.ver.outputs.version_name }}
           path: out/*.apk
 
-      # ── Publish ke GitHub Releases hanya saat push TAG (vX.Y.Z) ───────
-      - name: Buat GitHub Release
+      # ── Publish ke GitHub Releases (repo sumber) hanya saat push TAG ────
+      - name: Buat GitHub Release (repo sumber)
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
+          files: out/*.apk
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+
+      # ── Dual-publish ke repo rilis publik (kalender-pl-releases) ───────
+      - name: Buat GitHub Release (repo rilis)
+        if: startsWith(github.ref, 'refs/tags/v') && env.HAS_RELEASES_TOKEN == 'true'
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          repository: irfanFRizki/kalender-pl-releases
+          token: ${{ secrets.RELEASES_TOKEN }}
           files: out/*.apk
           name: ${{ github.ref_name }}
           generate_release_notes: true

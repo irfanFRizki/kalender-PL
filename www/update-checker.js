@@ -14,7 +14,7 @@
 (function () {
   // GANTI dua baris ini sesuai repo Anda setelah dibuat di GitHub:
   var GITHUB_OWNER = 'irfanFRizki';
-  var GITHUB_REPO = 'kalender-PL';
+  var GITHUB_REPO = 'kalender-pl-releases';
 
   // Diisi otomatis oleh GitHub Actions saat build (lihat workflow),
   // jangan diedit manual. Fallback 'dev' untuk build lokal.

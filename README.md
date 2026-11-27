@@ -82,18 +82,31 @@ Actions → New repository secret**, buat 4 secret ini:
 | `RELEASE_KEY_ALIAS` | `kalenderbarang` (atau alias yang Anda pakai) |
 | `RELEASE_KEY_PASSWORD` | key password yang tadi diisi |
 
-## Langkah 4 — Sambungkan auto-update ke repo Anda
+## Langkah 4 — Sambungkan auto-update ke repo rilis publik
 
-Edit `www/update-checker.js`, ganti dua baris ini dengan punya Anda:
+Edit `www/update-checker.js`, pastikan dua baris ini sudah menunjuk ke repo rilis:
 
 ```js
-var GITHUB_OWNER = 'USERNAME_ANDA';
-var GITHUB_REPO = 'NAMA_REPO';
+var GITHUB_OWNER = 'irfanFRizki';
+var GITHUB_REPO = 'kalender-pl-releases';
 ```
+
+Repo sumber (`kalender-PL`) akan dijadikan **private**. Auto-update di aplikasi membaca dari **repo rilis publik** (`kalender-pl-releases`), sehingga tidak butuh token di dalam APK.
 
 Commit & push perubahan ini.
 
-## Langkah 5 — Build & rilis
+## Langkah 5 — Siapkan token untuk dual-publish (sekali saja)
+
+Di GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens** (atau Settings → Secrets and variables → Actions untuk repo ini), buat token dengan:
+- **Repository access**: hanya `irfanFRizki/kalender-pl-releases`
+- **Permissions**: `Contents: Read and write` (untuk create Release + attach asset)
+- **Expiration**: sesuai kebijakan Anda
+
+Simpan token sebagai secret **`RELEASES_TOKEN`** di repo sumber (`kalender-PL`): Settings → Secrets and variables → Actions → New repository secret.
+
+Token ini **hanya** dipakai oleh workflow pada step *Publish ke repo rilis* (saat push tag), tidak terekspos ke build PR atau APK.
+
+## Langkah 6 — Build & rilis
 
 - **Push biasa ke `main`** → build percobaan (versi `0.0.0-dev.<nomor>`),
   APK bisa didownload dari tab **Actions** run yang bersangkutan
@@ -106,11 +119,13 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 
-Workflow otomatis: build → sign pakai keystore dari secrets → publish
-ke **GitHub Releases** dengan APK terlampir. Auto-update di app akan
-mendeteksi rilis ini.
+Workflow otomatis:
+1. Build → sign pakai keystore dari secrets
+2. Publish ke **GitHub Releases repo sumber** (`kalender-PL`) — untuk changelog/internal
+3. **Dual-publish ke repo rilis publik** (`kalender-pl-releases`) — untuk auto-update user (memerlukan `RELEASES_TOKEN`)
+4. Auto-update di app akan mendeteksi rilis dari repo rilis publik.
 
-## Langkah 6 — Install pertama kali
+## Langkah 7 — Install pertama kali
 
 Karena ini rilis pertama, belum ada app terpasang untuk auto-update.
 Setelah `v1.0.0` selesai di-build (cek tab **Actions**, atau langsung
@@ -119,7 +134,7 @@ sekali (perlu izin "Install dari sumber tidak dikenal" — Android akan
 minta ini otomatis). Setelah itu, rilis berikutnya akan
 ditawarkan otomatis lewat banner "Install Sekarang" di dalam app.
 
-## Alur kerja harian setelahnya
+## Langkah 8 — Alur kerja harian setelahnya
 
 ```
 Edit www/index.html (atau file lain)
