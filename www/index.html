@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 .fade-in{animation:fadeIn .2s ease-in-out}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @keyframes scaleUp{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
@@ -574,6 +575,55 @@ html.dark .cell-circle-ring.ring-thick.ring-blue  {border-color:rgba(129,140,248
 }
 /* Tombol di luar header (dark bg) pakai ripple lebih gelap */
 .ripple-host.ripple-dark .ripple-wave{background:rgba(37,99,235,.2)}
+/* Kalender PL compact redesign */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+:root{--bg:#faf9f5;--card:#fff;--border:#e5e3dd;--text:#1f1e1d;--muted:#85847e;--accent:#39f08f;--soft:#f2f1ec;--red:#dc2626;--yellow:#c58a12;--green:#138a4f;--orange:#d97706;--ticker:#fee2e2;--tickerborder:#fecaca}
+html.dark{--bg:#090d0c;--card:#0f1513;--border:#1f2a26;--text:#e8f1ec;--muted:#93a79d;--accent:#39f08f;--soft:#141c19;--red:#ff8a7d;--yellow:#f1c75b;--green:#39f08f;--orange:#ffae63;--ticker:#1a0f0e;--tickerborder:#3a1d1a}
+html,body{min-height:100%;background:var(--bg)!important;color:var(--text);font-family:'DM Sans',sans-serif;overscroll-behavior-x:none}
+body{padding:0!important;font-size:12px;transition:background-color .2s,color .2s}
+body.font-sans,body *{font-family:'DM Sans',sans-serif}
+button, input, select, textarea{font-family:'DM Sans',sans-serif!important}
+#calendarHeader h2,#monthYearDisplay,.font-mono,#calendarGrid [class*="font-mono"]{font-family:'Space Mono',monospace!important}
+.marquee-wrapper{min-height:32px!important;padding:0 8px!important;background:var(--ticker)!important;border:1px solid var(--tickerborder);color:var(--text)!important;font-size:10px!important}
+.marquee-wrapper .marquee-text{font-size:10px!important;font-weight:500!important}
+.kalender-main-card{max-width:100%!important;min-height:100vh!important;background:var(--bg)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-bottom:72px}
+#calendarHeader{min-height:44px;padding:8px 12px!important;background:var(--card)!important;color:var(--text)!important;border-bottom:1px solid var(--border);gap:8px!important}
+#calendarHeaderOverlay{display:none!important}
+#calendarHeader h2{font:700 15px 'Space Mono',monospace!important;letter-spacing:.03em!important;text-shadow:none!important;color:var(--text)!important}
+#calendarHeader p{font-size:9px!important;color:var(--muted)!important}
+#calendarHeader button{color:var(--text)!important;background:var(--card)!important;border:1px solid var(--border)!important;border-radius:8px!important;padding:5px!important}
+#calendarHeader button:hover{background:var(--soft)!important}
+#calendarHeader #themeToggle{width:27px;height:27px;padding:4px!important}
+#calendarHeader #themeToggle svg{width:16px;height:16px;color:var(--green)}
+#calendarHeader #btnExport,#calendarHeader #btnExportMobile{background:var(--accent)!important;color:#07140c!important;border-color:var(--accent)!important}
+#calendarHeader #btnPrev,#calendarHeader #btnNext{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+#desktopTabBar{background:var(--bg)!important;padding:6px 8px!important;border-color:var(--border)!important;box-shadow:none!important}
+#desktopTabBar>div{background:var(--soft)!important;border-color:var(--border)!important;border-radius:9px!important}
+#desktopTabBar button{padding:7px 12px!important;border-radius:7px!important;font-size:10px!important;color:var(--muted)!important}
+#desktopTabBar button.bg-blue-600,#desktopTabBar button[class*="text-white"]{background:var(--accent)!important;color:#092113!important;box-shadow:none!important}
+#desktopTabBar button:hover{background:var(--soft)!important;color:var(--green)!important}
+#mobileBottomNav{position:fixed!important;z-index:100!important;bottom:0!important;left:0!important;right:0!important;height:62px!important;background:var(--card)!important;border-top:1px solid var(--border)!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;padding:4px!important;box-shadow:none!important}
+#mobileBottomNav .mnav-item{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:var(--muted)!important;font:9px 'DM Sans',sans-serif!important;white-space:nowrap!important}
+#mobileBottomNav .mnav-item svg{width:17px!important;height:17px!important}
+#mobileBottomNav .mnav-item.active{color:var(--green)!important}
+#mobileBottomNav .mnav-active-bar{position:absolute!important;top:-5px!important;width:24px!important;height:2px!important;background:var(--accent)!important;border-radius:3px!important}
+#mobileBottomNav .mnav-item:not(.active) .mnav-active-bar{display:none!important}
+#histogramPanel,#aboutPanel,#adminViewPanel{background:var(--bg)!important;color:var(--text)!important}
+#histogramPanel .bg-white,#aboutPanel .bg-white,#adminViewPanel .bg-white,.bg-white{background:var(--card)!important}
+.bg-gray-50,.bg-gray-100,.bg-gray-200,.bg-gray-800,.bg-gray-900,.bg-slate-50,.bg-slate-100,.bg-slate-800,.bg-slate-900{background:var(--soft)!important}
+.border-gray-100,.border-gray-200,.border-gray-300,.border-gray-600,.border-gray-700,.border-gray-800{border-color:var(--border)!important}
+.text-gray-400,.text-gray-500,.text-gray-600,.text-gray-700,.text-gray-800,.text-gray-900{color:var(--text)!important}
+.text-blue-100,.text-blue-200,.text-blue-300{color:var(--muted)!important}
+.text-blue-600,.text-blue-700,.text-indigo-600{color:var(--green)!important}
+#histogramPanel [class*="border-gray"],#aboutPanel [class*="border-gray"],#adminViewPanel [class*="border-gray"]{border-color:var(--border)!important}
+#calendarGrid{background:var(--card)!important;border-color:var(--border)!important}
+#calendarGrid>div{border-color:var(--border)!important}
+#calendarGrid .text-gray-400,#calendarGrid .text-gray-500{color:var(--muted)!important}
+button{font-family:'DM Sans',sans-serif}
+[id*="Panel"] .font-mono,[id*="Panel"] [class*="font-mono"]{font-family:'Space Mono',monospace!important}
+#connectionStatusToast{z-index:9999}
+@media(max-width:639px){#desktopTabBar{display:none!important}#calendarHeader{flex-wrap:wrap!important}#calendarHeader>div:first-of-type{order:2!important}#calendarHeader>div:nth-of-type(2){order:1!important}#calendarHeader>div:nth-of-type(3){order:3!important;gap:4px!important}#calendarHeader>div:nth-of-type(2) svg{width:25px!important;height:25px!important}#calendarHeader #monthYearDisplay{font-size:13px!important}#calendarHeader #calendarSubtitle{display:none!important}#calendarHeader #btnToday{display:none!important}#calendarHeader #btnTodayMobile{display:none!important}}
+@media(min-width:640px){#mobileBottomNav{display:none!important}}
 </style>
 <script>
 (function(){
