@@ -714,9 +714,6 @@ html.dark #listPLModal h2,html.dark #listPLModal h3{font-family:'Space Mono',mon
 #pgActions{display:none!important}
 .pg-open #pgActions{display:flex!important;position:absolute;top:calc(100% + 6px);right:10px;z-index:40;background:#0f1513;border:1px solid #2a3a33;border-radius:12px;padding:8px;gap:8px;flex-wrap:wrap;width:196px;justify-content:center}
 #btnPrev,#btnNext,#btnTodayMobile{display:none!important}
-html.dark #dashEstimasiContainer{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-html.dark #dashEstimasiContainer>div:nth-child(4){display:none!important}
-html.dark #dashEstimasiContainer>div>div:last-child:not(:first-child){display:none!important}
 html.dark #miniDashboardWrapper [onclick] p:nth-of-type(2){font-size:9px!important}
 html.dark #listPLModal table{display:block;min-width:0!important}
 html.dark #listPLModal thead{display:none}
@@ -753,6 +750,24 @@ html.dark .pg-pie-row{background:#151c19;border-color:#2a3a33;color:#e8f1ec}
 .pg-pie-row b{margin-left:auto;font:700 14px 'Space Mono',monospace}
 .pg-pie-row small{display:block;font-size:10px;color:#6b7280}
 html.dark .pg-pie-row small{color:#93a79d}
+
+/* ---- Kartu estimasi interaktif: kartu bernilai 0 disembunyikan ---- */
+#dashEstimasiContainer .pg-zero,#dashEstimasiContainer[data-n="0"]{display:none!important}
+#dashEstimasiContainer>div{transition:transform .12s ease,box-shadow .2s ease}
+#dashEstimasiContainer>div:active{transform:scale(.97)}
+#dashEstimasiContainer>div.pg-pop{animation:pgPop .35s ease-out}
+@keyframes pgPop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:639px){
+#dashEstimasiContainer[data-n="1"]{grid-template-columns:minmax(0,1fr)!important}
+#dashEstimasiContainer[data-n="2"],#dashEstimasiContainer[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#dashEstimasiContainer[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#dashEstimasiContainer[data-n="3"]>div>div:last-child:not(:first-child){display:none!important}
+}
+@media(min-width:640px){
+#dashEstimasiContainer[data-n="1"]{grid-template-columns:minmax(0,1fr)!important}
+#dashEstimasiContainer[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#dashEstimasiContainer[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
 </style>
 <script>
 (function(){
@@ -3478,6 +3493,20 @@ function updateMiniDashboard() {
   document.getElementById('dashProsesReceipt').innerHTML= countReceipt   + ' <span class="text-[10px] font-bold text-orange-600">PL</span>';
   var sidebarBadge = document.getElementById('sidebarGudangTotalBadge');
   if (sidebarBadge) sidebarBadge.textContent = countAntrean;
+
+  // Sembunyikan kartu estimasi yang nilainya 0; susun ulang kolom sesuai jumlah kartu tampil
+  var _dashVals = {dashTerlambat: countTerlambat, dashMingguIni: countMinggu, dashKoli: totalKoli, dashContainer: containerCount};
+  var _dashBox = document.getElementById('dashEstimasiContainer');
+  var _shown = 0;
+  Object.keys(_dashVals).forEach(function(id) {
+    var h = document.getElementById(id); var card = h && h.closest('[onclick]');
+    if (!card) return;
+    var zero = !(_dashVals[id] > 0);
+    var wasZero = card.classList.contains('pg-zero');
+    card.classList.toggle('pg-zero', zero);
+    if (!zero) { _shown++; if (wasZero) { card.classList.remove('pg-pop'); void card.offsetWidth; card.classList.add('pg-pop'); } }
+  });
+  if (_dashBox) _dashBox.setAttribute('data-n', String(_shown));
 }
 
 // ================================================================
