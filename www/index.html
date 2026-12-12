@@ -693,11 +693,8 @@ html.dark #modalContent>*{border-radius:8px!important}
 html.dark #gudangListPanel>.sticky,html.dark #gudangListPanel .bg-gradient-to-r{background-image:none!important;background:#0f1513!important;border-bottom:1px solid #2a3a33;box-shadow:none!important}
 html.dark #gudangListPanel .sticky h3{font-family:'Space Mono',monospace}
 html.dark #gudangListPanel .text-indigo-600,html.dark #gudangListPanel [class*="text-indigo"],html.dark #gudangListPanel [class*="text-blue-"]{color:#7fe3ff!important;font-family:'Space Mono',monospace;font-weight:700}
-html.dark #histogramPanel [class*="violet-600"],html.dark #histogramPanel [class*="bg-purple-6"],html.dark #histogramPanel [class*="bg-indigo-6"]{background:#39f08f!important;border-color:#39f08f!important;color:#06130c!important;box-shadow:none!important}
-html.dark #histogramPanel .text-violet-500,html.dark #histogramPanel [class*="text-violet"],html.dark #histogramPanel [class*="text-purple"],html.dark #histogramPanel [class*="text-indigo"]{color:#7fe3ff!important}
-html.dark #histogramPanel h2,html.dark #adminViewPanel h2,html.dark #adminViewPanel h3{font-family:'Space Mono',monospace;font-weight:700}
+html.dark #histogramPanel h2{font-family:'Space Mono',monospace;font-weight:700}
 html.dark #histogramPanel [class*="rounded-2xl"],html.dark #histogramPanel [class*="rounded-xl"]{border-radius:10px!important}
-html.dark #adminViewPanel button.bg-red-600,html.dark #adminViewPanel button[class*="bg-red-5"]{border-radius:8px!important}
 html.dark #modalSourceTabs button{border-radius:6px!important;background:#151c19!important;border:1px solid #2a3a33!important;color:#e8f1ec!important}
 html.dark #modalSourceTabs button[class*="bg-indigo"],html.dark #modalSourceTabs button[class*="bg-blue"]{border-color:#39f08f!important;color:#39f08f!important}
 
@@ -721,21 +718,17 @@ html.dark #dashEstimasiContainer{grid-template-columns:repeat(3,minmax(0,1fr))!i
 html.dark #dashEstimasiContainer>div:nth-child(4){display:none!important}
 html.dark #dashEstimasiContainer>div>div:last-child:not(:first-child){display:none!important}
 html.dark #miniDashboardWrapper [onclick] p:nth-of-type(2){font-size:9px!important}
-html.dark #listPLModal table,html.dark #avTable{display:block;min-width:0!important}
-html.dark #listPLModal thead,html.dark #avTable thead{display:none}
-html.dark #listPLModal tbody,html.dark #avTable tbody{display:block}
-html.dark #listPLModal tbody tr,html.dark #avBody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:#0f1513!important;border:1px solid #2a3a33;border-radius:10px;margin:0 0 10px;padding:10px 12px}
+html.dark #listPLModal table{display:block;min-width:0!important}
+html.dark #listPLModal thead{display:none}
+html.dark #listPLModal tbody{display:block}
+html.dark #listPLModal tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:#0f1513!important;border:1px solid #2a3a33;border-radius:10px;margin:0 0 10px;padding:10px 12px}
 html.dark #listPLModal tbody tr.pg-group{display:block;background:transparent!important;border:0;padding:6px 2px 0;margin:4px 0 6px}
 html.dark #listPLModal tbody tr.pg-group td{display:block;padding:0!important}
-html.dark #listPLModal tbody td:not([colspan]),html.dark #avBody td{display:block;padding:0!important;text-align:left!important;border:0!important;min-width:0!important;white-space:normal!important}
-html.dark #listPLModal tbody td[data-l]::before,html.dark #avBody td[data-l]::before{content:attr(data-l);display:block;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#93a79d;margin-bottom:2px}
+html.dark #listPLModal tbody td:not([colspan]){display:block;padding:0!important;text-align:left!important;border:0!important;min-width:0!important;white-space:normal!important}
+html.dark #listPLModal tbody td[data-l]::before{content:attr(data-l);display:block;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#93a79d;margin-bottom:2px}
 html.dark #listPLModal tbody td:first-child[data-l="#"]{display:none}
-html.dark #listPLModal tbody td:nth-child(2),html.dark #avBody td:first-child{grid-column:1/-1;font:700 15px 'Space Mono',monospace}
-html.dark #listPLModal tbody td:nth-child(2)::before,html.dark #avBody td:first-child::before{display:none}
-html.dark #avBody td:nth-child(n+5){grid-column:1/-1;border-left:2px solid #2a3a33!important;padding-left:10px!important;position:relative}
-html.dark #avBody td:nth-child(n+5)::before{color:#39f08f}
-html.dark #avBody td:nth-child(n+5)::after{content:'';position:absolute;left:-5px;top:2px;width:8px;height:8px;border-radius:50%;background:#39f08f}
-#avPanelScroll,#adminViewPanel .overflow-auto,#adminViewPanel .overflow-x-auto{overflow-x:hidden!important}
+html.dark #listPLModal tbody td:nth-child(2){grid-column:1/-1;font:700 15px 'Space Mono',monospace}
+html.dark #listPLModal tbody td:nth-child(2)::before{display:none}
 }
 
 /* ---- Papan Gudang: tab Tentang ---- */
@@ -747,6 +740,19 @@ html.dark #aboutPanel h2,html.dark #aboutPanel h3{font-family:'Space Mono',monos
 html.dark #aboutPanel button,html.dark #aboutPanel button[class*="bg-gradient"]{background-image:none!important;background:#39f08f!important;color:#06130c!important;border-radius:8px!important;box-shadow:none!important;border:0}
 html.dark #aboutPanel button *{color:#06130c!important}
 html.dark #aboutPanel [class*="text-indigo"],html.dark #aboutPanel [class*="text-blue"],html.dark #aboutPanel a{color:#7fe3ff!important}
+
+/* ---- Papan Gudang: tab Grafik (selektor tepat, kartu tetap terbaca) ---- */
+html.dark #histogramPanel button.bg-violet-600{background:#39f08f!important;border-color:#39f08f!important;color:#06130c!important;box-shadow:none!important}
+html.dark #histogramPanel button[onclick^="_histoNavMonth"]{background:#151c19!important;color:#e8f1ec!important;border:1px solid #2a3a33}
+html.dark #histogramPanel th{color:#93a79d!important}
+#histoSummaryCards .w-10.h-10{font-size:10px!important;line-height:1.05;text-align:center;overflow:hidden;padding:2px}
+.pg-pie-legend{display:grid;grid-template-columns:1fr;gap:6px;margin-top:14px}
+.pg-pie-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#1f2937;cursor:pointer}
+html.dark .pg-pie-row{background:#151c19;border-color:#2a3a33;color:#e8f1ec}
+.pg-pie-sw{width:14px;height:14px;border-radius:4px;flex:none}
+.pg-pie-row b{margin-left:auto;font:700 14px 'Space Mono',monospace}
+.pg-pie-row small{display:block;font-size:10px;color:#6b7280}
+html.dark .pg-pie-row small{color:#93a79d}
 </style>
 <script>
 (function(){
@@ -971,14 +977,14 @@ html.dark #aboutPanel [class*="text-indigo"],html.dark #aboutPanel [class*="text
           <button onclick="_histoNavMonth(-1)" class="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-violet-100 dark:hover:bg-violet-900/40 hover:text-violet-600 dark:hover:text-violet-400 transition-all text-gray-600 dark:text-gray-300 font-black text-lg" title="Bulan sebelumnya">‹</button>
           <div class="text-center">
             <span id="histoMonthLabel" class="text-sm font-extrabold text-gray-800 dark:text-gray-100"></span>
-            <p class="text-[10px] text-gray-400 font-bold mt-0.5">Geser atau klik ‹ › untuk pindah bulan</p>
+            <p class="text-[10px] text-gray-400 font-bold mt-0.5">Gunakan tombol ‹ › untuk pindah bulan</p>
           </div>
           <button onclick="_histoNavMonth(1)" class="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-violet-100 dark:hover:bg-violet-900/40 hover:text-violet-600 dark:hover:text-violet-400 transition-all text-gray-600 dark:text-gray-300 font-black text-lg" title="Bulan berikutnya">›</button>
         </div>
       </div>
       <div id="histoSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
       <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-4 sm:p-6 overflow-x-auto">
-        <div id="histoChartArea" class="min-w-[700px]"></div>
+        <div id="histoChartArea" class="w-full"></div>
       </div>
       <div class="mt-6 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div class="px-5 py-3.5 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
@@ -4149,6 +4155,7 @@ function _histoNavMonth(dir) {
     area.addEventListener('touchend', function(e) {
       if (!_sActive) return;
       _sActive = false;
+      return; // pindah bulan hanya lewat tombol panah
       if (histoMode !== 'shipment' && histoMode !== 'bongkar' && histoMode !== 'lynxp') return;
       var dx = e.changedTouches[0].clientX - _sx;
       var dy = e.changedTouches[0].clientY - _sy;
@@ -4269,8 +4276,55 @@ function renderHistogram() {
   tbody.appendChild(trT);
 }
 
+
+// Pie chart untuk tab Grafik (menggantikan bar chart). items: [{label,value,color,sub,onclick}]
+var _PG_PIE_COLORS_L = ['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#db2777','#0891b2','#65a30d','#4f46e5','#ea580c'];
+var _PG_PIE_COLORS_D = ['#7fc4ff','#c4a6ff','#62f5a5','#ffd36b','#ff9a8e','#ff9fd0','#7fe3ff','#c6f26b','#a5b4fc','#ffb27a'];
+function _renderHistoPie(items, isDark, unit) {
+  var area = document.getElementById('histoChartArea');
+  if (!area) return;
+  area.classList.remove('min-w-[700px]');
+  items = items.filter(function(it){ return it.value > 0; });
+  var total = items.reduce(function(s,it){ return s + it.value; }, 0);
+  if (!total) {
+    area.innerHTML = '<p class="text-center text-sm text-gray-500 dark:text-gray-400 py-10">Tidak ada data untuk periode ini</p>';
+    return;
+  }
+  var cx = 130, cy = 130, r = 118, a0 = -Math.PI / 2, svg = '', legend = '';
+  var stroke = isDark ? '#0f1513' : '#ffffff';
+  items.forEach(function(it, i) {
+    var col = it.color || (isDark ? _PG_PIE_COLORS_D : _PG_PIE_COLORS_L)[i % 10];
+    var frac = it.value / total, a1 = a0 + frac * Math.PI * 2;
+    var click = it.onclick ? ' onclick="' + it.onclick + '" style="cursor:pointer"' : '';
+    var tip = '<title>' + it.label + ': ' + it.value.toLocaleString('id-ID') + ' ' + unit + ' (' + Math.round(frac * 100) + '%)</title>';
+    if (items.length === 1) {
+      svg += '<g' + click + '><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + col + '" stroke="' + stroke + '" stroke-width="2"/>' + tip + '</g>';
+    } else {
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0), x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      svg += '<g' + click + '><path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="' + col + '" stroke="' + stroke + '" stroke-width="2"/>' + tip + '</g>';
+    }
+    if (frac >= 0.07) {
+      var am = (a0 + a1) / 2, lx = cx + r * 0.62 * Math.cos(am), ly = cy + r * 0.62 * Math.sin(am);
+      svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="800" font-family="monospace" fill="#06130c" stroke="#ffffff" stroke-width="3" paint-order="stroke" style="pointer-events:none">' + Math.round(frac * 100) + '%</text>';
+    }
+    legend += '<div class="pg-pie-row"' + (it.onclick ? ' onclick="' + it.onclick + '"' : '') + '><span class="pg-pie-sw" style="background:' + col + '"></span>'
+      + '<span>' + it.label + (it.sub ? '<small>' + it.sub + '</small>' : '') + '</span>'
+      + '<b>' + it.value.toLocaleString('id-ID') + '</b></div>';
+    a0 = a1;
+  });
+  area.innerHTML = '<svg viewBox="0 0 260 260" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="Pie chart ' + unit + '">' + svg + '</svg>'
+    + '<p class="text-center text-xs font-bold text-gray-500 dark:text-gray-400 mt-3">Total ' + total.toLocaleString('id-ID') + ' ' + unit + '</p>'
+    + '<div class="pg-pie-legend">' + legend + '</div>';
+}
+
 // Render chart 5 batang besar + KOLI LYN XP untuk mode Shipment per-bulan
 function _renderHistoChartSingleMonth(GROUPS, shipData, shipPL, isDark) {
+  _renderHistoPie(GROUPS.map(function(g){
+    return {label:_koliLabel(g.label), value:shipData[g.key]||0, color:(isDark?g.colorDark:g.color),
+      sub:(shipPL[g.key]&&shipPL[g.key].size>0?shipPL[g.key].size+' PL':''),
+      onclick:"_shipmentDrill('"+g.key+"',"+histoMonthIdx+")"};
+  }), isDark, 'koli');
+  return;
   var maxVal = GROUPS.reduce(function(s,g){ return Math.max(s, shipData[g.key]); }, 0);
   if (maxVal === 0) maxVal = 100;
 
@@ -4465,7 +4519,7 @@ function renderHistogramBongkar() {
 
   var svgH = PAD_T + CHART_H + PAD_B;
   var area = document.getElementById('histoChartArea');
-  area.innerHTML = '<svg viewBox="0 0 '+totalW+' '+svgH+'" width="100%" style="max-width:520px;display:block;margin:0 auto;overflow:visible">'+svgY+svgBars+svgLabels+'</svg>';
+  _renderHistoPie(days.map(function(d){ return {label:d+' '+monthNames[histoMonthIdx].substring(0,3), value:dayData[d]||0, sub:(dayPL[d]?dayPL[d].size+' PL':''), onclick:'_bongkarDrill('+d+','+histoMonthIdx+')'}; }), isDark, 'koli');
 
   // Animasi
   requestAnimationFrame(function() { requestAnimationFrame(function() {
@@ -4619,6 +4673,11 @@ function renderHistogramPengiriman() {
 }
 
 function _renderHistoChart(GROUPS, bulanData, isDark) {
+  _renderHistoPie(GROUPS.map(function(g){
+    var t = bulanData.reduce(function(sum,m){ return sum + (m[g.key]||0); }, 0);
+    return {label:g.label, value:t, color:(isDark?g.colorDark:g.color)};
+  }), isDark, 'koli');
+  return;
   var maxVal=0;
   bulanData.forEach(function(m){
     var t = GROUPS.reduce(function(s,g){return s+(m[g.key]||0);},0);
@@ -5056,7 +5115,7 @@ function renderHistogramLynXp() {
 
   var svgH = PAD_T + CHART_H + PAD_B;
   var area = document.getElementById('histoChartArea');
-  area.innerHTML = '<svg viewBox="0 0 '+totalW+' '+svgH+'" width="100%" style="max-width:520px;display:block;margin:0 auto;overflow:visible">'+svgY+svgBars+svgLabels+'</svg>';
+  _renderHistoPie(days.map(function(d){ return {label:d+' '+monthNames[histoMonthIdx].substring(0,3), value:dayData[d]||0, sub:(dayPL[d]?dayPL[d].size+' PL':''), onclick:'_lynxpDrill('+d+','+histoMonthIdx+')'}; }), isDark, 'koli');
 
   requestAnimationFrame(function() { requestAnimationFrame(function() {
     area.querySelectorAll('.histo-bar-rect').forEach(function(r,i){ setTimeout(function(){r.classList.add('bar-visible');},i*25); });
@@ -6430,7 +6489,6 @@ function renderAdminView() {
       + '</tr>';
   });
   tbody.innerHTML = rows.join('');
-  pgLabelCells(tbl);
 }
 
 // ================================================================
