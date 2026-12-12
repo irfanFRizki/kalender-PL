@@ -6,11 +6,10 @@
 <title>Kalender Estimasi Barang</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='16'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='64' height='64' fill='url(%23g)'/%3E%3Crect x='0' y='0' width='64' height='20' fill='%231e3a8a'/%3E%3C/g%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='white' opacity='.15'/%3E%3Cline x1='8' y1='22' x2='56' y2='22' stroke='white' stroke-width='1.5' opacity='.5'/%3E%3Crect x='19' y='4' width='5' height='12' rx='2.5' fill='white' opacity='.95'/%3E%3Crect x='40' y='4' width='5' height='12' rx='2.5' fill='white' opacity='.95'/%3E%3Crect x='14' y='27' width='7' height='7' rx='1.5' fill='white' opacity='.5'/%3E%3Crect x='25' y='27' width='7' height='7' rx='1.5' fill='white' opacity='.7'/%3E%3Crect x='36' y='27' width='7' height='7' rx='1.5' fill='white' opacity='.7'/%3E%3Crect x='47' y='27' width='5' height='7' rx='1.5' fill='white' opacity='.5'/%3E%3Crect x='14' y='38' width='7' height='7' rx='1.5' fill='white' opacity='.7'/%3E%3Crect x='25' y='38' width='7' height='7' rx='1.5' fill='white' opacity='.7'/%3E%3Crect x='36' y='38' width='7' height='7' rx='1.5' fill='%23fbbf24'/%3E%3Crect x='47' y='38' width='5' height='7' rx='1.5' fill='white' opacity='.7'/%3E%3Crect x='14' y='49' width='7' height='7' rx='1.5' fill='white' opacity='.5'/%3E%3Crect x='25' y='49' width='7' height='7' rx='1.5' fill='white' opacity='.5'/%3E%3Crect x='36' y='49' width='7' height='7' rx='1.5' fill='white' opacity='.5'/%3E%3C/svg%3E">
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class'}</script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['"DM Sans"','system-ui','sans-serif'],mono:['"Space Mono"','ui-monospace','monospace']},colors:{gray:{400:'#93a79d',500:'#75897f',600:'#2a3a33',700:'#1f2a26',800:'#0f1513',900:'#090d0c',950:'#060908'}}}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 .fade-in{animation:fadeIn .2s ease-in-out}
 @keyframes fadeIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 @keyframes scaleUp{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
@@ -575,59 +574,183 @@ html.dark .cell-circle-ring.ring-thick.ring-blue  {border-color:rgba(129,140,248
 }
 /* Tombol di luar header (dark bg) pakai ripple lebih gelap */
 .ripple-host.ripple-dark .ripple-wave{background:rgba(37,99,235,.2)}
-/* Kalender PL compact redesign */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-:root{--bg:#faf9f5;--card:#fff;--border:#e5e3dd;--text:#1f1e1d;--muted:#85847e;--accent:#39f08f;--soft:#f2f1ec;--red:#dc2626;--yellow:#c58a12;--green:#138a4f;--orange:#d97706;--ticker:#fee2e2;--tickerborder:#fecaca}
-html.dark{--bg:#090d0c;--card:#0f1513;--border:#1f2a26;--text:#e8f1ec;--muted:#93a79d;--accent:#39f08f;--soft:#141c19;--red:#ff8a7d;--yellow:#f1c75b;--green:#39f08f;--orange:#ffae63;--ticker:#1a0f0e;--tickerborder:#3a1d1a}
-html,body{min-height:100%;background:var(--bg)!important;color:var(--text);font-family:'DM Sans',sans-serif;overscroll-behavior-x:none}
-body{padding:0!important;font-size:12px;transition:background-color .2s,color .2s}
-body.font-sans,body *{font-family:'DM Sans',sans-serif}
-button, input, select, textarea{font-family:'DM Sans',sans-serif!important}
-#calendarHeader h2,#monthYearDisplay,.font-mono,#calendarGrid [class*="font-mono"]{font-family:'Space Mono',monospace!important}
-.marquee-wrapper{min-height:32px!important;padding:0 8px!important;background:var(--ticker)!important;border:1px solid var(--tickerborder);color:var(--text)!important;font-size:10px!important}
-.marquee-wrapper .marquee-text{font-size:10px!important;font-weight:500!important}
-.kalender-main-card{max-width:100%!important;min-height:100vh!important;background:var(--bg)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-bottom:72px}
-#calendarHeader{min-height:44px;padding:8px 12px!important;background:var(--card)!important;color:var(--text)!important;border-bottom:1px solid var(--border);gap:8px!important}
-#calendarHeaderOverlay{display:none!important}
-#calendarHeader h2{font:700 15px 'Space Mono',monospace!important;letter-spacing:.03em!important;text-shadow:none!important;color:var(--text)!important}
-#calendarHeader p{font-size:9px!important;color:var(--muted)!important}
-#calendarHeader button{color:var(--text)!important;background:var(--card)!important;border:1px solid var(--border)!important;border-radius:8px!important;padding:5px!important}
-#calendarHeader button:hover{background:var(--soft)!important}
-#calendarHeader #themeToggle{width:27px;height:27px;padding:4px!important}
-#calendarHeader #themeToggle svg{width:16px;height:16px;color:var(--green)}
-#calendarHeader #btnExport,#calendarHeader #btnExportMobile{background:var(--accent)!important;color:#07140c!important;border-color:var(--accent)!important}
-#calendarHeader #btnPrev,#calendarHeader #btnNext{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
-#desktopTabBar{background:var(--bg)!important;padding:6px 8px!important;border-color:var(--border)!important;box-shadow:none!important}
-#desktopTabBar>div{background:var(--soft)!important;border-color:var(--border)!important;border-radius:9px!important}
-#desktopTabBar button{padding:7px 12px!important;border-radius:7px!important;font-size:10px!important;color:var(--muted)!important}
-#desktopTabBar button.bg-blue-600,#desktopTabBar button[class*="text-white"]{background:var(--accent)!important;color:#092113!important;box-shadow:none!important}
-#desktopTabBar button:hover{background:var(--soft)!important;color:var(--green)!important}
-#mobileBottomNav{position:fixed!important;z-index:100!important;bottom:0!important;left:0!important;right:0!important;height:62px!important;background:var(--card)!important;border-top:1px solid var(--border)!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;padding:4px!important;box-shadow:none!important}
-#mobileBottomNav .mnav-item{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;color:var(--muted)!important;font:9px 'DM Sans',sans-serif!important;white-space:nowrap!important}
-#mobileBottomNav .mnav-item svg{width:17px!important;height:17px!important}
-#mobileBottomNav .mnav-item.active{color:var(--green)!important}
-#mobileBottomNav .mnav-active-bar{position:absolute!important;top:-5px!important;width:24px!important;height:2px!important;background:var(--accent)!important;border-radius:3px!important}
-#mobileBottomNav .mnav-item:not(.active) .mnav-active-bar{display:none!important}
-#histogramPanel,#aboutPanel,#adminViewPanel{background:var(--bg)!important;color:var(--text)!important}
-#histogramPanel .bg-white,#aboutPanel .bg-white,#adminViewPanel .bg-white,.bg-white{background:var(--card)!important}
-.bg-gray-50,.bg-gray-100,.bg-gray-200,.bg-gray-800,.bg-gray-900,.bg-slate-50,.bg-slate-100,.bg-slate-800,.bg-slate-900{background:var(--soft)!important}
-.border-gray-100,.border-gray-200,.border-gray-300,.border-gray-600,.border-gray-700,.border-gray-800{border-color:var(--border)!important}
-.text-gray-400,.text-gray-500,.text-gray-600,.text-gray-700,.text-gray-800,.text-gray-900{color:var(--text)!important}
-.text-blue-100,.text-blue-200,.text-blue-300{color:var(--muted)!important}
-.text-blue-600,.text-blue-700,.text-indigo-600{color:var(--green)!important}
-#histogramPanel [class*="border-gray"],#aboutPanel [class*="border-gray"],#adminViewPanel [class*="border-gray"]{border-color:var(--border)!important}
-#calendarGrid{background:var(--card)!important;border-color:var(--border)!important}
-#calendarGrid>div{border-color:var(--border)!important}
-#calendarGrid .text-gray-400,#calendarGrid .text-gray-500{color:var(--muted)!important}
-button{font-family:'DM Sans',sans-serif}
-[id*="Panel"] .font-mono,[id*="Panel"] [class*="font-mono"]{font-family:'Space Mono',monospace!important}
-#connectionStatusToast{z-index:9999}
-@media(max-width:639px){#desktopTabBar{display:none!important}#calendarHeader{flex-wrap:wrap!important}#calendarHeader>div:first-of-type{order:2!important}#calendarHeader>div:nth-of-type(2){order:1!important}#calendarHeader>div:nth-of-type(3){order:3!important;gap:4px!important}#calendarHeader>div:nth-of-type(2) svg{width:25px!important;height:25px!important}#calendarHeader #monthYearDisplay{font-size:13px!important}#calendarHeader #calendarSubtitle{display:none!important}#calendarHeader #btnToday{display:none!important}#calendarHeader #btnTodayMobile{display:none!important}}
-@media(min-width:640px){#mobileBottomNav{display:none!important}}
+/* ===== TEMA PAPAN GUDANG (redesain) ===== */
+@font-face{font-family:'Space Mono';font-weight:400;font-display:swap;src:url(fonts/space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(fonts/space-mono-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+html.dark body{background:#090d0c;font-family:'DM Sans',system-ui,sans-serif}
+html.dark body{padding:0!important}
+html.dark .kalender-main-card{background:#090d0c;border-color:#1f2a26;box-shadow:none;border-radius:0}
+:focus-visible{outline:2px solid #39f08f;outline-offset:2px}
+
+/* Ticker */
+.pg-ticker{display:flex;align-items:center;gap:10px;height:28px;padding:0 12px;background:#1a0f0e;border-bottom:1px solid #3a1d1a;flex:none;overflow:hidden;z-index:20}
+.pg-ticker-label svg{display:none}
+.pg-ticker-label{display:flex;align-items:center;gap:6px;font:700 10px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#ff9a8e;white-space:nowrap}
+.pg-ticker .marquee-wrapper{flex:1;color:#d9c9c6;font-size:12px;font-weight:500}
+
+/* Header */
+.pg-header{gap:8px;padding:10px 12px;background-color:#0b100e;border-bottom:1px solid #1f2a26;color:#e8f1ec;position:relative;flex:none}
+.pg-header.bg-gradient-to-r{background-image:none!important}
+.pg-title{margin:0;font:700 17px/1.1 'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;text-shadow:none}
+.pg-sub{margin:3px 0 0;font-size:12px;color:#93a79d;font-weight:500}
+.pg-logo{width:40px;height:40px;border-radius:8px;background:#39f08f;flex:none}
+.pg-btn{min-width:44px;height:44px;border-radius:8px;border:1px solid #1f2a26;background:#0f1513;color:#e8f1ec;gap:6px;font-weight:700;font-size:13px;padding:0 10px;transition:background .15s}
+.pg-btn:hover{background:#151c19}
+.pg-btn-primary{background:#39f08f;border-color:#39f08f;color:#04110a}
+.pg-btn-primary:hover{background:#62f5a5}
+@media(min-width:640px){.pg-title{font-size:28px}.pg-header{padding:18px 24px}}
+
+/* Kartu ringkasan */
+html.dark #miniDashboardWrapper{background:#090d0c;border-bottom:1px solid #1f2a26}
+html.dark #miniDashboardWrapper [onclick]{background:#0f1513!important;border:1px solid #1f2a26!important;border-radius:8px!important;box-shadow:none!important;padding:8px 10px!important}
+html.dark #miniDashboardWrapper [onclick]:hover{background:#151c19!important}
+html.dark #miniDashboardWrapper [onclick] > .p-2{display:none}
+html.dark #miniDashboardWrapper [onclick] p:first-child{font:700 10px 'Space Mono',monospace!important;letter-spacing:.08em;text-transform:uppercase;color:#93a79d!important}
+html.dark #miniDashboardWrapper [onclick] h4{font-family:'Space Mono',monospace!important;font-weight:700!important;font-size:20px!important;line-height:1.1}
+html.dark #miniDashboardWrapper [onclick] h4 span{font-size:11px!important;color:#93a79d!important}
+html.dark #miniDashboardWrapper h4.text-red-600,html.dark #miniDashboardWrapper h4.dark\:text-red-500{color:#ff8a7d!important}
+html.dark #miniDashboardWrapper h4.dark\:text-blue-500{color:#e8f1ec!important}
+html.dark #miniDashboardWrapper h4.dark\:text-indigo-500{color:#7fe3ff!important}
+html.dark #miniDashboardWrapper h4.dark\:text-orange-500{color:#ffc43d!important}
+html.dark #miniDashboardWrapper [onclick] p:last-child{font-size:11px!important;color:#93a79d!important;font-weight:500}
+
+/* Hari */
+html.dark #calDayHeaders{background:#0b100e;border-bottom:1px solid #1f2a26;box-shadow:none}
+html.dark #calDayHeaders > div{font:700 10px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#93a79d;padding:8px 0}
+html.dark #calDayHeaders > #dayHdr-0{color:#ff8a7d}
+@media(min-width:640px){html.dark #calDayHeaders > div{font-size:11px;padding:10px}}
+html.dark #calendarGrid{background:#1f2a26}
+
+/* Sel kalender */
+.pg-cell{position:relative;background:#0f1513;min-height:76px;padding:5px 3px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;transition:background .15s}
+.pg-cell.pg-click{cursor:pointer}
+.pg-cell.pg-click:hover{background:#151c19}
+.pg-cell.pg-today{background:#0c2418}
+.pg-head{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:20px;width:100%}
+.pg-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.pg-bar{position:absolute;left:0;right:0;top:0;height:2px}
+.pg-bar-late{height:3px;background:#ff6a5c}.pg-bar-warn{background:#ffc43d}.pg-bar-ok{background:#39f08f}.pg-bar-blue{background:#6cb6ff}.pg-bar-gray{background:#75897f}
+.pg-bar-thick{height:4px}
+.pg-hatch{position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,transparent 0,transparent 7px,#17201c 7px,#17201c 8px);pointer-events:none}
+.pg-num{font:700 12px/20px 'Space Mono',monospace;color:#e8f1ec;min-width:20px;height:20px;text-align:center;border-radius:5px}
+.pg-num-red{color:#ff8a7d}
+.pg-num-today{background:#39f08f;color:#04110a}
+.pg-info{width:14px;height:14px;border-radius:50%;border:1px solid #6b5314;background:#2a2108;color:#ffd36b;font:700 9px 'Space Mono',monospace;display:inline-flex;align-items:center;justify-content:center}
+.pg-holiday{font-size:9px;font-weight:700;color:#ff9a8e;background:#2a1311;padding:0 4px;border-radius:3px;line-height:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-chip{font:700 10px 'Space Mono',monospace;border-radius:3px;padding:0 3px;border:1px solid transparent;white-space:nowrap;line-height:15px}
+.pg-chip-late{color:#ff9a8e;background:#2a1311;border-color:#6b2b25}
+.pg-chip-warn{color:#ffd36b;background:#2a2108;border-color:#6b5314}
+.pg-chip-ok{color:#62f5a5;background:#0c2418;border-color:#1f6a45}
+.pg-chip-blue{color:#7fc4ff;background:#0b1a2b;border-color:#1d4a7a}
+.pg-chip-gray{color:#c3d0c9;background:#151c19;border-color:#2a3a33}
+.pg-koli{font:700 10px 'Space Mono',monospace;color:#7fe3ff;white-space:nowrap}
+.pg-md{font:700 9px 'Space Mono',monospace;color:#ffcf5a;border:1px dashed #8a6a1c;border-radius:3px;padding:0 3px;white-space:nowrap}
+.pg-cell .calendar-cell-content{max-height:none;overflow:visible}
+@media(min-width:640px){
+  .pg-cell{min-height:128px;padding:10px;align-items:stretch;gap:6px}
+  .pg-head{justify-content:flex-start}
+  .pg-body{align-items:flex-start;gap:6px}
+  .pg-num{font-size:14px;min-width:26px;height:26px;line-height:26px}
+  .pg-chip{font-size:11px;padding:2px 8px;line-height:16px}
+  .pg-koli{font-size:11px}.pg-md{font-size:10px;padding:1px 8px}
+}
+
+html.dark #calendarGrid>div.pg-empty{background:#0b100e;min-height:76px}
+@media(max-width:639px){html.dark #calendarGrid>div.pg-empty{min-height:76px!important}}
+/* Navigasi bawah */
+html.dark #mobileBottomNav{background:#0b100e!important;border-top:1px solid #1f2a26!important;box-shadow:none!important}
+html.dark .mnav-item{color:#93a79d;font-size:10.5px}
+html.dark .mnav-item span{white-space:nowrap}
+html.dark .mnav-item.active{color:#39f08f;font-weight:700}
+html.dark .mnav-active-bar{background:#39f08f}
+html.dark .mnav-count-badge{border-color:#0b100e}
+
+/* Tab desktop */
+html.dark #desktopTabBar{background:#090d0c;border-color:#1f2a26;box-shadow:none}
+html.dark #desktopTabBar > div:first-child{background:transparent;box-shadow:none;--tw-ring-shadow:0 0 #0000;padding:0}
+html.dark #desktopTabBar button{border-radius:0;border-bottom:2px solid transparent;background:transparent;font-weight:500}
+html.dark #desktopTabBar button.bg-blue-600{background:transparent!important;color:#39f08f!important;border-bottom-color:#39f08f;box-shadow:none;font-weight:700}
+
+@media(max-width:639px){html.dark #calendarGrid>div.pg-cell{min-height:76px!important;padding:5px 3px 3px!important}}
+
+
+/* ---- Papan Gudang: modal (bottom sheet di HP) ---- */
+html.dark #detailModal>div,html.dark #poanModal>div{background:#0f1513!important;border:1px solid #2a3a33!important;box-shadow:none!important;border-radius:14px!important}
+html.dark #detailModal h3,html.dark #poanModal h3{font-family:'Space Mono',monospace;font-weight:700;letter-spacing:.02em}
+html.dark #modalDateDisplay{color:#39f08f!important;font-family:'Space Mono',monospace}
+html.dark #btnTutupModalBawah{background:#39f08f!important;color:#06130c!important;border-radius:8px!important;box-shadow:none!important;min-height:44px}
+html.dark #modalContent>*{border-radius:8px!important}
+@media(max-width:639px){
+#detailModal,#poanModal{align-items:flex-end!important;padding:0!important}
+#detailModal>div,#poanModal>div{max-width:100%!important;border-radius:16px 16px 0 0!important;max-height:88vh!important}
+#detailModal>div::before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:#2a3a33;margin:8px auto 0}
+}
+
+/* ---- Papan Gudang: tab Gudang / Grafik / Admin View ---- */
+html.dark #gudangListPanel>.sticky,html.dark #gudangListPanel .bg-gradient-to-r{background-image:none!important;background:#0f1513!important;border-bottom:1px solid #2a3a33;box-shadow:none!important}
+html.dark #gudangListPanel .sticky h3{font-family:'Space Mono',monospace}
+html.dark #gudangListPanel .text-indigo-600,html.dark #gudangListPanel [class*="text-indigo"],html.dark #gudangListPanel [class*="text-blue-"]{color:#7fe3ff!important;font-family:'Space Mono',monospace;font-weight:700}
+html.dark #histogramPanel [class*="violet-600"],html.dark #histogramPanel [class*="bg-purple-6"],html.dark #histogramPanel [class*="bg-indigo-6"]{background:#39f08f!important;border-color:#39f08f!important;color:#06130c!important;box-shadow:none!important}
+html.dark #histogramPanel .text-violet-500,html.dark #histogramPanel [class*="text-violet"],html.dark #histogramPanel [class*="text-purple"],html.dark #histogramPanel [class*="text-indigo"]{color:#7fe3ff!important}
+html.dark #histogramPanel h2,html.dark #adminViewPanel h2,html.dark #adminViewPanel h3{font-family:'Space Mono',monospace;font-weight:700}
+html.dark #histogramPanel [class*="rounded-2xl"],html.dark #histogramPanel [class*="rounded-xl"]{border-radius:10px!important}
+html.dark #adminViewPanel button.bg-red-600,html.dark #adminViewPanel button[class*="bg-red-5"]{border-radius:8px!important}
+html.dark #modalSourceTabs button{border-radius:6px!important;background:#151c19!important;border:1px solid #2a3a33!important;color:#e8f1ec!important}
+html.dark #modalSourceTabs button[class*="bg-indigo"],html.dark #modalSourceTabs button[class*="bg-blue"]{border-color:#39f08f!important;color:#39f08f!important}
+
+/* ---- Papan Gudang: modal List PL ---- */
+html.dark #listPLModal>div{background:#0f1513!important;border:1px solid #2a3a33!important;border-radius:14px!important;box-shadow:none!important}
+html.dark #listPLModal [class*="indigo"],html.dark #listPLModal [class*="violet"]{background-image:none!important}
+html.dark #listPLModal .rounded-xl.bg-indigo-600,html.dark #listPLModal [class*="bg-indigo-5"],html.dark #listPLModal [class*="bg-indigo-6"],html.dark #listPLModal [class*="bg-violet-6"]{background:#151c19!important;color:#39f08f!important;border:1px solid #2a3a33}
+html.dark #listPLModal [class*="text-indigo"],html.dark #listPLModal [class*="text-violet"]{color:#7fe3ff!important}
+html.dark #listPLModal th{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#93a79d!important;background:#0f1513!important}
+html.dark #listPLModal td:nth-child(2){font-family:'Space Mono',monospace;font-weight:700}
+html.dark #listPLModal h2,html.dark #listPLModal h3{font-family:'Space Mono',monospace}
+
+/* ---- Papan Gudang: menu HP, 3 tile, tabel jadi kartu ---- */
+@media(max-width:639px){
+.pg-title{white-space:nowrap;font-size:16px!important}
+#calendarHeader{gap:8px}
+#pgActions{display:none!important}
+.pg-open #pgActions{display:flex!important;position:absolute;top:calc(100% + 6px);right:10px;z-index:40;background:#0f1513;border:1px solid #2a3a33;border-radius:12px;padding:8px;gap:8px;flex-wrap:wrap;width:196px;justify-content:center}
+#btnPrev,#btnNext,#btnTodayMobile{display:none!important}
+html.dark #dashEstimasiContainer{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html.dark #dashEstimasiContainer>div:nth-child(4){display:none!important}
+html.dark #dashEstimasiContainer>div>div:last-child:not(:first-child){display:none!important}
+html.dark #miniDashboardWrapper [onclick] p:nth-of-type(2){font-size:9px!important}
+html.dark #listPLModal table,html.dark #avTable{display:block;min-width:0!important}
+html.dark #listPLModal thead,html.dark #avTable thead{display:none}
+html.dark #listPLModal tbody,html.dark #avTable tbody{display:block}
+html.dark #listPLModal tbody tr,html.dark #avBody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;background:#0f1513!important;border:1px solid #2a3a33;border-radius:10px;margin:0 0 10px;padding:10px 12px}
+html.dark #listPLModal tbody tr.pg-group{display:block;background:transparent!important;border:0;padding:6px 2px 0;margin:4px 0 6px}
+html.dark #listPLModal tbody tr.pg-group td{display:block;padding:0!important}
+html.dark #listPLModal tbody td:not([colspan]),html.dark #avBody td{display:block;padding:0!important;text-align:left!important;border:0!important;min-width:0!important;white-space:normal!important}
+html.dark #listPLModal tbody td[data-l]::before,html.dark #avBody td[data-l]::before{content:attr(data-l);display:block;font:700 9px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#93a79d;margin-bottom:2px}
+html.dark #listPLModal tbody td:first-child[data-l="#"]{display:none}
+html.dark #listPLModal tbody td:nth-child(2),html.dark #avBody td:first-child{grid-column:1/-1;font:700 15px 'Space Mono',monospace}
+html.dark #listPLModal tbody td:nth-child(2)::before,html.dark #avBody td:first-child::before{display:none}
+html.dark #avBody td:nth-child(n+5){grid-column:1/-1;border-left:2px solid #2a3a33!important;padding-left:10px!important;position:relative}
+html.dark #avBody td:nth-child(n+5)::before{color:#39f08f}
+html.dark #avBody td:nth-child(n+5)::after{content:'';position:absolute;left:-5px;top:2px;width:8px;height:8px;border-radius:50%;background:#39f08f}
+#avPanelScroll,#adminViewPanel .overflow-auto,#adminViewPanel .overflow-x-auto{overflow-x:hidden!important}
+}
+
+/* ---- Papan Gudang: tab Tentang ---- */
+html.dark #aboutPanel{background:#090d0c!important}
+html.dark #aboutPanel [class*="bg-gradient"]{background-image:none!important;background:#0f1513!important;border-bottom:1px solid #2a3a33}
+html.dark #aboutPanel [class*="bg-gradient"] svg{color:#39f08f}
+html.dark #aboutPanel>div>div{border:1px solid #2a3a33!important;border-radius:14px!important;box-shadow:none!important;background:#0f1513!important}
+html.dark #aboutPanel h2,html.dark #aboutPanel h3{font-family:'Space Mono',monospace}
+html.dark #aboutPanel button,html.dark #aboutPanel button[class*="bg-gradient"]{background-image:none!important;background:#39f08f!important;color:#06130c!important;border-radius:8px!important;box-shadow:none!important;border:0}
+html.dark #aboutPanel button *{color:#06130c!important}
+html.dark #aboutPanel [class*="text-indigo"],html.dark #aboutPanel [class*="text-blue"],html.dark #aboutPanel a{color:#7fe3ff!important}
 </style>
 <script>
 (function(){
-  if(localStorage.getItem('color-theme')==='dark'||(!('color-theme' in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches)){
+  if(localStorage.getItem('color-theme')!=='light'){
     document.documentElement.classList.add('dark');
   }
 })();
@@ -644,8 +767,8 @@ button{font-family:'DM Sans',sans-serif}
 <div class="kalender-main-card w-full max-w-[1600px] mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 flex flex-col overflow-hidden transition-colors duration-200" style="min-height:calc(100vh - 2rem)">
 
   <!-- Running Text -->
-  <div class="bg-red-600 dark:bg-red-700 text-white text-xs font-bold flex items-center overflow-hidden flex-shrink-0 z-20 shadow-sm border-b border-red-700 dark:border-red-900">
-    <div class="px-3 py-1.5 bg-red-700 dark:bg-red-800 z-10 shadow-md whitespace-nowrap flex items-center gap-1 uppercase tracking-wider">
+  <div class="pg-ticker">
+    <div class="pg-ticker-label">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       Pusat Informasi
     </div>
@@ -655,78 +778,40 @@ button{font-family:'DM Sans',sans-serif}
   </div>
 
   <!-- Header -->
-  <div id="calendarHeader" class="flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 bg-gradient-to-r from-blue-700 to-blue-500 dark:from-blue-900 dark:to-blue-800 text-white gap-4 relative flex-shrink-0 transition-colors duration-200" style="background-size:cover;background-position:center;background-repeat:no-repeat">
+  <div id="calendarHeader" class="pg-header flex flex-row items-center justify-between relative flex-shrink-0 transition-colors duration-200" style="background-size:cover;background-position:center;background-repeat:no-repeat">
     <div id="calendarHeaderOverlay" class="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-500 dark:from-blue-900 dark:to-blue-800 pointer-events-none hidden" style="z-index:0"></div>
     <div class="flex items-center gap-2 order-2 sm:order-1" style="position:relative;z-index:1">
-      <button id="btnPrev" class="p-2 hover:bg-white/20 rounded-full transition-colors focus:outline-none"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
-      <button id="btnToday" class="px-3 py-1.5 text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-lg transition-colors border border-white/30 hidden sm:block">Bulan Ini</button>
+      <button id="btnPrev" aria-label="Bulan sebelumnya" class="pg-btn flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+      <button id="btnToday" class="pg-btn hidden sm:flex items-center justify-center">Bulan Ini</button>
     </div>
-    <div class="text-center order-1 sm:order-2" style="position:relative;z-index:1">
-      <div class="flex items-center justify-center gap-3 mb-1">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" style="flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.25))">
-          <defs>
-            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#2563eb"/>
-              <stop offset="100%" stop-color="#1d4ed8"/>
-            </linearGradient>
-            <clipPath id="logoClip">
-              <rect width="64" height="64" rx="16"/>
-            </clipPath>
-          </defs>
-          <!-- Background -->
-          <g clip-path="url(#logoClip)">
-            <rect width="64" height="64" fill="url(#logoGrad)"/>
-            <!-- Header merah kalender -->
-            <rect x="0" y="0" width="64" height="20" fill="#1e3a8a"/>
-          </g>
-          <!-- Body kalender -->
-          <rect x="8" y="8" width="48" height="48" rx="6" fill="white" opacity="0.15"/>
-          <!-- Garis pemisah header -->
-          <line x1="8" y1="22" x2="56" y2="22" stroke="white" stroke-width="1.5" opacity="0.5"/>
-          <!-- Knob kiri -->
-          <rect x="19" y="4" width="5" height="12" rx="2.5" fill="white" opacity="0.95"/>
-          <!-- Knob kanan -->
-          <rect x="40" y="4" width="5" height="12" rx="2.5" fill="white" opacity="0.95"/>
-          <!-- Tanggal grid: baris 1 -->
-          <rect x="14" y="27" width="7" height="7" rx="1.5" fill="white" opacity="0.5"/>
-          <rect x="25" y="27" width="7" height="7" rx="1.5" fill="white" opacity="0.7"/>
-          <rect x="36" y="27" width="7" height="7" rx="1.5" fill="white" opacity="0.7"/>
-          <rect x="47" y="27" width="5" height="7" rx="1.5" fill="white" opacity="0.5"/>
-          <!-- Tanggal grid: baris 2 -->
-          <rect x="14" y="38" width="7" height="7" rx="1.5" fill="white" opacity="0.7"/>
-          <rect x="25" y="38" width="7" height="7" rx="1.5" fill="white" opacity="0.7"/>
-          <!-- Tanggal hari ini (highlight) -->
-          <rect x="36" y="38" width="7" height="7" rx="1.5" fill="#fbbf24"/>
-          <rect x="47" y="38" width="5" height="7" rx="1.5" fill="white" opacity="0.7"/>
-          <!-- Tanggal grid: baris 3 -->
-          <rect x="14" y="49" width="7" height="7" rx="1.5" fill="white" opacity="0.5"/>
-          <rect x="25" y="49" width="7" height="7" rx="1.5" fill="white" opacity="0.5"/>
-          <rect x="36" y="49" width="7" height="7" rx="1.5" fill="white" opacity="0.5"/>
-        </svg>
-        <h2 id="monthYearDisplay" class="text-2xl sm:text-3xl font-extrabold uppercase tracking-widest drop-shadow-md">Bulan Tahun</h2>
+    <div class="text-left order-1 sm:order-2" style="position:relative;z-index:1">
+      <div class="flex items-center gap-3">
+        <span class="pg-logo hidden sm:flex items-center justify-center" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04110a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M12 14h2M8 17h2"/></svg></span>
+        <h2 id="monthYearDisplay" class="pg-title">Bulan Tahun</h2>
       </div>
-      <p id="calendarSubtitle" class="text-blue-100 dark:text-blue-200 text-xs sm:text-sm mt-1 font-medium">Jadwal Estimasi Kedatangan Barang</p>
+      <p id="calendarSubtitle" class="pg-sub">Jadwal Estimasi Kedatangan Barang</p>
     </div>
-    <div class="flex items-center gap-2 order-3" style="position:relative;z-index:1">
-      <button onclick="openSearchPLModal()" class="p-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded-lg transition-colors focus:outline-none flex items-center justify-center shadow-sm" title="Cari PL">
+    <button id="pgMenuBtn" type="button" aria-label="Menu" aria-expanded="false" class="pg-btn flex sm:hidden items-center justify-center order-3" style="position:relative;z-index:2" onclick="pgToggleMenu()"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div id="pgActions" class="flex items-center gap-2 order-3 flex-wrap" style="position:relative;z-index:1">
+      <button onclick="openSearchPLModal()" aria-label="Cari PL" class="pg-btn flex items-center justify-center shadow-sm" title="Cari PL">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </button>
-      <button onclick="openWelcomeModal()" class="p-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded-lg transition-colors focus:outline-none flex items-center justify-center shadow-sm" title="Panduan">
+      <button onclick="openWelcomeModal()" aria-label="Bantuan" class="pg-btn flex items-center justify-center shadow-sm" title="Panduan">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       </button>
-      <button id="themeToggle" class="p-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded-lg transition-colors focus:outline-none flex items-center justify-center shadow-sm" title="Tema">
+      <button id="themeToggle" aria-label="Ganti tema" class="pg-btn flex items-center justify-center" title="Tema">
         <svg id="themeToggleLightIcon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
         <svg id="themeToggleDarkIcon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
       </button>
-      <button id="btnExportMobile" onclick="openExportModal()" class="px-2 py-1.5 text-sm font-semibold bg-green-600 dark:bg-green-700 hover:bg-green-700 rounded-lg transition-colors border border-green-700 sm:hidden shadow-sm flex items-center gap-1" title="Export">
+      <button id="btnExportMobile" onclick="openExportModal()" class="pg-btn pg-btn-primary flex sm:hidden items-center justify-center" title="Export">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
       </button>
-      <button id="btnExport" onclick="openExportModal()" class="px-3 py-1.5 text-sm font-semibold bg-green-600 dark:bg-green-700 hover:bg-green-700 rounded-lg transition-colors border border-green-700 hidden sm:flex items-center gap-1.5 shadow-sm">
+      <button id="btnExport" onclick="openExportModal()" class="pg-btn pg-btn-primary hidden sm:flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Export
       </button>
-      <button id="btnTodayMobile" class="px-3 py-1.5 text-sm font-semibold bg-white/10 hover:bg-white/20 rounded-lg transition-colors border border-white/30 sm:hidden">Bulan Ini</button>
+      <button id="btnTodayMobile" class="pg-btn flex sm:hidden items-center justify-center">Bulan Ini</button>
       <!-- ADMIN BUTTON -->
-      <button id="btnAdminToggle" onclick="openAdminLogin()" class="p-2 bg-white/10 hover:bg-white/20 border border-white/30 rounded-lg transition-colors focus:outline-none flex items-center justify-center shadow-sm relative" title="Panel Admin">
+      <button id="btnAdminToggle" onclick="openAdminLogin()" aria-label="Panel admin" class="pg-btn flex items-center justify-center relative" title="Panel Admin">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
@@ -734,14 +819,14 @@ button{font-family:'DM Sans',sans-serif}
       </button>
       <!-- Sidebar Toggle Button (Desktop Only) -->
       <button id="btnSidebarToggle" onclick="toggleSidebar()" title="Informasi Bulan Ini &amp; Antrean Gudang"
-        class="relative hidden sm:flex p-2 bg-white/10 hover:bg-white/25 border border-white/30 rounded-lg transition-colors focus:outline-none items-center justify-center shadow-sm">
+        class="pg-btn relative hidden sm:flex items-center justify-center">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M4 6h16M4 12h16M4 18h7"/>
         </svg>
         <span id="sidebarToggleBadge" class="pulse"></span>
       </button>
-      <button id="btnNext" class="p-2 hover:bg-white/20 rounded-full transition-colors focus:outline-none"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+      <button id="btnNext" aria-label="Bulan berikutnya" class="pg-btn flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 
@@ -2194,12 +2279,21 @@ function convertTextToFullIndoDate(text) {
 }
 
 function getGudangStatusBadgeClass(status) {
-  if (status === 'Proses Check')      return 'bg-blue-500 dark:bg-blue-600 text-white border-blue-600';
-  if (status === 'Belom Bongkar')     return 'bg-gray-400 dark:bg-gray-600 text-white border-gray-500';
-  if (status === 'Proses Receipt')    return 'bg-yellow-400 dark:bg-yellow-500 text-yellow-900 border-yellow-500';
-  if (status === 'Belum Turun Toko')  return 'bg-red-500 dark:bg-red-600 text-white border-red-600';
-  if (status === 'Sudah Turun Toko')  return 'bg-green-500 dark:bg-green-600 text-white border-green-600';
-  return 'bg-gray-50 dark:bg-gray-800 text-gray-500 border-gray-200';
+  if (status === 'Proses Check')      return 'pg-chip-blue';
+  if (status === 'Belom Bongkar')     return 'pg-chip-gray';
+  if (status === 'Proses Receipt')    return 'pg-chip-warn';
+  if (status === 'Belum Turun Toko')  return 'pg-chip-late';
+  if (status === 'Sudah Turun Toko')  return 'pg-chip-ok';
+  return 'pg-chip-gray';
+}
+// Simbol status (tidak hanya warna) — dipakai chip kalender & daftar
+function getGudangStatusGlyph(status) {
+  if (status === 'Proses Check')      return '◇';
+  if (status === 'Belom Bongkar')     return '○';
+  if (status === 'Proses Receipt')    return '…';
+  if (status === 'Belum Turun Toko')  return '▲';
+  if (status === 'Sudah Turun Toko')  return '✓';
+  return '○';
 }
 
 // ================================================================
@@ -3070,7 +3164,7 @@ function renderCalendar() {
   // Feature 2: empty cells (blanks before first day)
   for (var i = 0; i < startDay; i++) {
     var empty = document.createElement('div');
-    empty.className = 'bg-white/50 dark:bg-gray-800/50 min-h-[80px]';
+    empty.className = 'pg-empty';
     grid.appendChild(empty);
   }
 
@@ -3094,9 +3188,9 @@ function renderCalendar() {
       var isRed     = isSunday || holiday;
 
       var cell = document.createElement('div');
-      cell.className = 'bg-white dark:bg-gray-800 min-h-[80px] sm:min-h-[100px] p-1 sm:p-2 border border-transparent dark:border-gray-700 transition-all relative cell-animate flex flex-col'
-        + (hasEvents || holiday ? ' cursor-pointer hover:bg-blue-50 dark:hover:bg-gray-700' : '')
-        + (isToday ? ' bg-blue-50/70 dark:bg-blue-900/30 ring-1 ring-blue-200 dark:ring-blue-800' : '');
+      cell.className = 'pg-cell cell-animate'
+        + (hasEvents || holiday ? ' pg-click' : '')
+        + (isToday ? ' pg-today' : '');
       // Feature 3: staggered reveal — delay by cell index
       var cellIdx = (startDay + d - 1);
       cell.style.animationDelay = (cellIdx * 0.018) + 's';
@@ -3162,8 +3256,8 @@ function renderCalendar() {
       // (Jika masih ada PL terlambat, jangan tampilkan silang)
       if (isPast && !isToday && !hasEvents) {
         var cross = document.createElement('div');
-        cross.className = 'cell-cross';
-        cross.style.setProperty('--r','45deg');
+        cross.className = 'pg-hatch';
+        cross.setAttribute('aria-hidden','true');
         cell.appendChild(cross);
       }
 
@@ -3181,35 +3275,33 @@ function renderCalendar() {
         }
         var ring = document.createElement('div');
         // Tambah ring-thick jika PL terlambat (past date) — berlaku kedua tab
-        ring.className = 'cell-circle-ring ' + ringCls + (isOverdue ? ' ring-thick' : '');
-        ring.style.animationDelay = (d * 0.015 + 0.15) + 's';
-        ring.style.opacity = '0';
+        var barMap = {'ring-red':'pg-bar-late','ring-yellow':'pg-bar-warn','ring-green':'pg-bar-ok','ring-blue':'pg-bar-blue'};
+        ring.className = 'pg-bar ' + (barMap[ringCls] || 'pg-bar-ok') + (isOverdue ? ' pg-bar-thick' : '');
+        ring.setAttribute('aria-hidden','true');
         cell.appendChild(ring);
       }
 
       var hdr       = document.createElement('div');
-      hdr.className = 'flex justify-between items-start mb-1.5';
+      hdr.className = 'pg-head';
 
       var wrap      = document.createElement('div');
       wrap.className= 'flex items-center gap-1';
 
       var num       = document.createElement('div');
-      var clr       = isToday
-        ? (isRed ? 'bg-red-500 text-white' : 'bg-blue-600 text-white')
-        : (isRed ? 'text-red-600 dark:text-red-400 font-bold' : 'text-gray-700 dark:text-gray-300');
-      num.className = 'text-sm font-bold inline-flex items-center justify-center w-6 h-6 rounded-full ' + clr;
+      var clr       = isToday ? 'pg-num-today' : (isRed ? 'pg-num-red' : '');
+      num.className = 'pg-num ' + clr;
       num.textContent = d;
       wrap.appendChild(num);
 
       if (hasEvents && dayEvents.some(function(e) { return e.infoAdmin; })) {
         var icon      = document.createElement('span');
-        icon.className= 'w-4 h-4 rounded-full bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 text-[10px] font-bold flex items-center justify-center border border-yellow-300 shadow-sm';
+        icon.className= 'pg-info';
         icon.textContent = 'i';
         icon.title    = 'Ada Info Admin';
         wrap.appendChild(icon);
       }
       // ⚠️ Urgent badge: keterlambatan > 7 hari
-      if (currentTab === 'estimasi' && hasEvents && dayEvents.some(function(e) { return e.status === 'red' && (!e.infoAdmin || !e.tglInfo || e.tglInfo < today); })) {
+      if (false && currentTab === 'estimasi' && hasEvents && dayEvents.some(function(e) { return e.status === 'red' && (!e.infoAdmin || !e.tglInfo || e.tglInfo < today); })) {
         var urgBadge      = document.createElement('span');
         urgBadge.className= 'text-[11px] leading-none animate-pulse';
         urgBadge.textContent = '⚠️';
@@ -3220,10 +3312,10 @@ function renderCalendar() {
 
       if (holiday) {
         var hl = document.createElement('div');
-        hl.className = 'text-[8px] sm:text-[9px] bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-400 font-bold px-1 rounded leading-tight truncate max-w-full';
+        hl.className = 'pg-holiday';
         // Tampilkan nama libur singkat (maks ~20 karakter di mobile)
         var hlName = holiday.length > 22 ? holiday.replace(/\(.*\)/,'').trim().substring(0,20) + '…' : holiday;
-        hl.textContent = hlName;
+        hl.textContent = window.innerWidth < 640 ? 'LIBUR' : hlName;
         hl.title = holiday; // full name di tooltip
         hdr.appendChild(hl);
       }
@@ -3231,7 +3323,7 @@ function renderCalendar() {
 
       if (hasEvents) {
         var cont      = document.createElement('div');
-        cont.className= 'calendar-cell-content flex flex-col gap-1 flex-grow';
+        cont.className= 'pg-body';
         var bCls      = '';
         if (currentTab === 'estimasi') {
           if      (dayEvents.some(function(e) { return e.status==='red'    && (!e.infoAdmin || !e.tglInfo || e.tglInfo < today); })) bCls = 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-red-300 dark:border-red-800';
@@ -3239,6 +3331,14 @@ function renderCalendar() {
           else                                                                                    bCls = 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-300 dark:border-green-800';
         } else {
           bCls = getGudangStatusBadgeClass(dayEvents[0].status);
+        }
+        var pgGlyph = '●';
+        if (currentTab === 'estimasi') {
+          if (bCls.indexOf('red') > -1)         { bCls = 'pg-chip-late'; pgGlyph = '▲'; }
+          else if (bCls.indexOf('yellow') > -1) { bCls = 'pg-chip-warn'; pgGlyph = '◆'; }
+          else                                  { bCls = 'pg-chip-ok';   pgGlyph = '●'; }
+        } else {
+          pgGlyph = getGudangStatusGlyph(dayEvents[0].status);
         }
         // ── Pisahkan data MD dan non-MD pada tab estimasi ──
         if (currentTab === 'estimasi') {
@@ -3248,14 +3348,14 @@ function renderCalendar() {
           // Badge PL non-MD
           if (nonMdEvents.length > 0) {
             var plLabel = document.createElement('div');
-            plLabel.className = 'text-[10px] font-bold px-1 py-0.5 rounded border text-center ' + bCls;
-            plLabel.textContent = nonMdEvents.length + ' PL';
+            plLabel.className = 'pg-chip ' + bCls;
+            plLabel.textContent = pgGlyph + ' ' + nonMdEvents.length + ' PL';
             cont.appendChild(plLabel);
 
             var totalKoli = nonMdEvents.reduce(function(acc, ev) { return acc + (parseInt(String(ev.koli).match(/\d+/)) || 0); }, 0);
             if (totalKoli > 0) {
               var koliLabel = document.createElement('div');
-              koliLabel.className = 'text-[10px] text-indigo-800 dark:text-indigo-300 font-bold text-center bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800/50 rounded';
+              koliLabel.className = 'pg-koli';
               koliLabel.textContent = totalKoli + ' Koli';
               cont.appendChild(koliLabel);
             }
@@ -3264,13 +3364,14 @@ function renderCalendar() {
           // Badge MD terpisah
           if (mdEvents.length > 0) {
             var mdPlLabel = document.createElement('div');
-            mdPlLabel.className = 'text-[10px] text-amber-700 dark:text-amber-400 font-bold text-center bg-amber-50 dark:bg-amber-900/20 border border-dashed border-amber-400 dark:border-amber-600 rounded px-1 py-0.5';
+            mdPlLabel.className = 'pg-md';
             mdPlLabel.textContent = 'MD ' + mdEvents.length + ' PL';
             mdPlLabel.title = 'Data tambahan dari sumber MD (spreadsheet terpisah)';
             cont.appendChild(mdPlLabel);
 
             var mdKoli = mdEvents.reduce(function(acc, ev) { return acc + (parseInt(String(ev.koli).match(/\d+/)) || 0); }, 0);
-            if (mdKoli > 0) {
+            mdPlLabel.textContent = 'MD ' + mdEvents.length + (window.innerWidth >= 640 ? ' PL · ' + mdKoli + ' koli' : '');
+            if (false) {
               var mdKoliLabel = document.createElement('div');
               mdKoliLabel.className = 'text-[10px] text-amber-800 dark:text-amber-300 font-bold text-center bg-amber-50 dark:bg-amber-900/20 border border-dashed border-amber-400 dark:border-amber-600 rounded';
               mdKoliLabel.textContent = mdKoli + ' Koli';
@@ -3280,14 +3381,14 @@ function renderCalendar() {
         } else {
           // Tab gudang: tampilkan badge biasa tanpa pemisahan MD
           var plLabel = document.createElement('div');
-          plLabel.className = 'text-[10px] font-bold px-1 py-0.5 rounded border text-center ' + bCls;
-          plLabel.textContent = dayEvents.length + ' PL';
+          plLabel.className = 'pg-chip ' + bCls;
+          plLabel.textContent = pgGlyph + ' ' + dayEvents.length + ' PL';
           cont.appendChild(plLabel);
 
           var totalKoli = dayEvents.reduce(function(acc, ev) { return acc + (parseInt(String(ev.koli).match(/\d+/)) || 0); }, 0);
           if (totalKoli > 0) {
             var koliLabel = document.createElement('div');
-            koliLabel.className = 'text-[10px] text-indigo-800 dark:text-indigo-300 font-bold text-center bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800/50 rounded';
+            koliLabel.className = 'pg-koli';
             koliLabel.textContent = totalKoli + ' Koli';
             cont.appendChild(koliLabel);
           }
@@ -6329,6 +6430,7 @@ function renderAdminView() {
       + '</tr>';
   });
   tbody.innerHTML = rows.join('');
+  pgLabelCells(tbl);
 }
 
 // ================================================================
@@ -6714,6 +6816,7 @@ function renderListPL() {
     tbody.appendChild(tr);
   });
 
+  pgLabelCells(tbody.closest('table'));
   document.getElementById('listPLFooterInfo').textContent =
     'Menampilkan ' + monthItems.length + ' PL' + (selMonth !== 'all' ? ' dari ' + yearItems.length + ' PL di tahun ' + selYear : ' di tahun ' + selYear);
 }
@@ -9410,6 +9513,28 @@ function splGoToCalendar(dateKey, tab) {
 function _isMobile() { return window.innerWidth < 640; }
 
 // ── Bottom Nav Sync ──
+function pgToggleMenu(force) {
+  var h = document.getElementById('calendarHeader'); if (!h) return;
+  var open = typeof force === 'boolean' ? force : !h.classList.contains('pg-open');
+  h.classList.toggle('pg-open', open);
+  var b = document.getElementById('pgMenuBtn'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  var h = document.getElementById('calendarHeader');
+  if (h && h.classList.contains('pg-open') && !e.target.closest('#pgActions') && !e.target.closest('#pgMenuBtn')) pgToggleMenu(false);
+  else if (h && h.classList.contains('pg-open') && e.target.closest('#pgActions button')) setTimeout(function(){ pgToggleMenu(false); }, 0);
+});
+// Beri label kolom ke tiap sel tabel (dipakai tampilan kartu di HP)
+function pgLabelCells(tableEl) {
+  if (!tableEl) return;
+  var ths = tableEl.querySelectorAll('thead th');
+  var labels = []; ths.forEach(function(t){ labels.push((t.textContent||'').trim()); });
+  tableEl.querySelectorAll('tbody tr').forEach(function(tr){
+    var tds = tr.children;
+    if (tds.length === 1 && tds[0].colSpan > 1) { tr.classList.add('pg-group'); return; }
+    for (var i = 0; i < tds.length; i++) tds[i].setAttribute('data-l', labels[i] || '');
+  });
+}
 function mobileNavClick(tab) {
   document.querySelectorAll('.mnav-item').forEach(function(el){ el.classList.remove('active'); });
   var el = document.getElementById('mnav-' + tab);
@@ -9836,11 +9961,11 @@ function _moveCellTooltip(e) {
 // ── Feature 6: Mini Heatmap on Day Headers ────────────────────────
 function _applyHeatmapHeaders(dowCounts, maxDow) {
   var heatColors = [
-    'rgba(59,130,246,0)',      // 0 - transparent
-    'rgba(59,130,246,0.10)',   // very light
-    'rgba(59,130,246,0.20)',
-    'rgba(59,130,246,0.35)',
-    'rgba(59,130,246,0.55)'    // strongest
+    'rgba(57,240,143,0)',      // 0 - transparent
+    'rgba(57,240,143,0.05)',   // very light
+    'rgba(57,240,143,0.09)',
+    'rgba(57,240,143,0.13)',
+    'rgba(57,240,143,0.18)'    // strongest
   ];
   for (var i = 0; i < 7; i++) {
     var el = document.getElementById('dayHdr-' + i);
@@ -9848,7 +9973,7 @@ function _applyHeatmapHeaders(dowCounts, maxDow) {
     var ratio = maxDow > 0 ? dowCounts[i] / maxDow : 0;
     var level = Math.round(ratio * 4);
     el.style.background = heatColors[level];
-    el.style.borderRadius = '6px';
+    el.style.borderRadius = '0';
     el.title = dowCounts[i] > 0 ? dowCounts[i] + ' PL di hari ini bulan ini' : '';
   }
 }
