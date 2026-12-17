@@ -3,12 +3,12 @@ apply plugin: 'com.android.application'
 // ── Versi otomatis (Pola A dari prompt master) ──────────────────────────
 // versionCode diambil dari GITHUB_RUN_NUMBER (env var bawaan GitHub Actions),
 // dipakai IDENTIK untuk build debug maupun release dalam run yang sama.
-// Kalau tidak jalan di CI (build lokal), fallback ke 1 supaya tidak error.
+// Kalau tidak jalan di CI (build lokal), fallback ke 2 supaya tidak error.
 def ciRunNumber = System.getenv("GITHUB_RUN_NUMBER")
-def appVersionCode = ciRunNumber != null ? ciRunNumber.toInteger() : 1
+def appVersionCode = ciRunNumber != null ? ciRunNumber.toInteger() : 2
 // versionName ambil dari tag git kalau ada (dikirim CI lewat env APP_VERSION_NAME),
-// fallback ke "1.0-dev" untuk build lokal.
-def appVersionName = System.getenv("APP_VERSION_NAME") ?: "1.0-dev"
+// fallback ke versi rilis terbaru untuk build lokal.
+def appVersionName = System.getenv("APP_VERSION_NAME") ?: "3.2.2"
 
 android {
     namespace = "com.aqilla.kalenderbarang"
