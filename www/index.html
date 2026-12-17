@@ -3437,6 +3437,23 @@ function renderCalendar() {
 // ================================================================
 // MINI DASHBOARD
 // ================================================================
+// Rentang "Minggu Ini" (Senin–Minggu dari hari ini) yang dibatasi ke bulan yang
+// sedang ditampilkan di kalender. Kalau minggu ini tidak ada di bulan yang
+// dilihat (mis. pindah ke bulan lain), return null → kartu Minggu Ini = 0
+// sehingga otomatis tersembunyi (tidak lagi ikut tanggal/bulan saat ini).
+function getMingguIniRange() {
+  var todayD = new Date(); todayD.setHours(0,0,0,0);
+  var dow = todayD.getDay();
+  var diffMon = dow===0?-6:1-dow;
+  var startWeek = new Date(todayD); startWeek.setDate(todayD.getDate()+diffMon);
+  var endWeek   = new Date(startWeek); endWeek.setDate(startWeek.getDate()+6);
+  var viewStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+  var viewEnd   = new Date(currentDate.getFullYear(), currentDate.getMonth()+1, 0);
+  if (endWeek < viewStart || startWeek > viewEnd) return null;
+  return { start: startWeek > viewStart ? startWeek : viewStart,
+           end:   endWeek   < viewEnd   ? endWeek   : viewEnd };
+}
+
 function updateMiniDashboard() {
   // Jangan tampilkan dashboard kalau sedang di tab non-kalender
   if (currentTab !== 'estimasi' && currentTab !== 'gudang') return;
@@ -3444,16 +3461,13 @@ function updateMiniDashboard() {
   var countTerlambat=0, countMinggu=0, totalKoli=0, countPL=0, containerSet={};
   var countAntrean=0, countPoan=0, countBelom=0, countReceipt=0, countBelumTurun=0;
   var todayD = new Date(); todayD.setHours(0,0,0,0);
-  var dow = todayD.getDay();
-  var diffMon = dow===0?-6:1-dow;
-  var startWeek = new Date(todayD); startWeek.setDate(todayD.getDate()+diffMon);
-  var endWeek   = new Date(startWeek); endWeek.setDate(startWeek.getDate()+6);
+  var weekRange = getMingguIniRange();
 
   for (var dk in eventsData) {
     var _dkp = dk.split('-'); var evDate = new Date(+_dkp[0], +_dkp[1]-1, +_dkp[2]);
     eventsData[dk].forEach(function(ev) {
       if (evDate < todayD && (!ev.infoAdmin || !ev.tglInfo || ev.tglInfo < todayD)) countTerlambat++;
-      if (evDate >= startWeek && evDate <= endWeek) countMinggu++;
+      if (weekRange && evDate >= weekRange.start && evDate <= weekRange.end) countMinggu++;
       if (evDate.getMonth()===currentDate.getMonth() && evDate.getFullYear()===currentDate.getFullYear()) {
         // Total "Koli Bln Ini" hanya dari GD (sheet utama) — data MD dikecualikan
         if (!ev.isMD) {
@@ -5767,9 +5781,10 @@ window.openDashDrilldown = function(type) {
   } else if (type === 'minggu') {
     cfg = { label:'Minggu Ini', color:'blue', bgHeader:'bg-blue-50 dark:bg-blue-900/20', iconBg:'bg-blue-500',
             sub:'PL estimasi datang minggu ini' };
+    var _wr = getMingguIniRange();
     for (var dk2 in eventsData) {
-      var evDate2 = new Date(dk2);
-      if (evDate2 >= startWeek && evDate2 <= endWeek) {
+      var _dkp3 = dk2.split('-'); var evDate2 = new Date(+_dkp3[0], +_dkp3[1]-1, +_dkp3[2]);
+      if (_wr && evDate2 >= _wr.start && evDate2 <= _wr.end) {
         eventsData[dk2].forEach(function(ev) {
           items.push({packingList:ev.packingList, koli:ev.koli, pengiriman:ev.pengiriman,
             extra: String(evDate2.getDate()).padStart(2,'0') + ' ' + monthNames[evDate2.getMonth()], extraColor:'text-blue-600', dateStr:dk2});
